@@ -1,3 +1,5 @@
+// ignore_for_file: file_names
+
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
 
@@ -5,71 +7,77 @@ Future<Database> initDB() async {
     final path = join(await getDatabasesPath(), 'DatabaseZeroGoalTracker.db');
     return openDatabase(
         path, 
-        version: 1,
+        version: 2,
         onCreate: (db, version) async {
             await db.execute('''
-                CREATE TABLE notes(
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                title TEXT NOT NULL,
-                description TEXT,
-                created_at INTEGER NOT NULL,
-                updated_at INTEGER NOT NULL
-                )
-            ''');
-            await db.execute('''
-            CREATE TABLE subtasks(
+            CREATE TABLE tasks (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            note_id INTEGER NOT NULL,
             title TEXT NOT NULL,
-            is_done INTEGER DEFAULT 0,
-            FOREIGN KEY (note_id) REFERENCES notes(id) ON DELETE CASCADE
+            subtitle TEXT,
+            created_at DATETIME NOT NULL
             )
         ''');
 
-        await db.execute('CREATE INDEX idx_subtasks_note_id ON subtasks(note_id)');
+        await db.execute('');
+        
         },
-
+        onUpgrade: (db, oldVersion, newVersion) async {
+          if (oldVersion < 2) { //version: 2
+            await db.execute('''
+            DROP TABLE notes
+            ''');
+            await db.execute('''
+                DROP TABLE subtasks
+            ''');
+            await db.execute('''
+                CREATE TABLE tasks (
+                 id INTEGER PRIMARY KEY AUTOINCREMENT,
+            title TEXT NOT NULL,
+            subtitle TEXT,
+            created_at DATETIME NOT NULL
+            )
+            ''');
+            
+          }
+        }
     );
 }
 
-class Note {
+class TASK {
     final int? id;
     final String title;
-    final String? description;
+    final String? subtitle;
     final int createdAt;
-    final int updatedAt;
 
-    Note({
+    TASK({
         this.id, 
         required this.title,
-        this.description,
+        this.subtitle,
         required this.createdAt,
-        required this.updatedAt,
     });
 
     Map<String, dynamic> toMap() => {
         'id': id,
         'title':title,
-        'conent':description,
+        'subtitle':subtitle,
         'created_at':createdAt,
-        'updated_at':updatedAt
     };
 
-    factory Note.fromMap(Map<String, dynamic> map) => Note(
+    factory TASK.fromMap(Map<String, dynamic> map) => TASK(
         id: map['id'] as int?,
         title: map['title'] as String,
-        description: map['description'] as String?,
+        subtitle: map['subtitle'] as String?,
         createdAt: map['created_at'] as int,
-        updatedAt:  map['updated_at'] as int,
     );
 
-    Note copyWith({int? id, String? title, String? description, int? createdAt, int? updatedAt}) {
-        return Note(
+  String? get content => null;
+
+    TASK copyWith({int? id, String? title, String? description, int? createdAt, int? updatedAt}) {
+        return TASK(
             id: id ?? this.id,
             title: title ?? this.title,
-            description: description ?? this.description,
+            subtitle: subtitle ?? subtitle,
             createdAt: createdAt ?? this.createdAt,
-            updatedAt: updatedAt ?? this.updatedAt, 
         );
     }
 }
@@ -78,38 +86,53 @@ class NoteDao{
     final Database db;
     NoteDao(this.db);
 
-    Future<int> insert(Note note) async {
-        return await db.insert('notes', note.toMap());
+    Future<int> insert(TASK note) async {
+        return await db.insert('tasks', note.toMap());
     }
 
-    Future<List<Note>> getAll() async {
-        final maps = await db.query('notes', orderBy: 'created_at DESC');
-        return maps.map((m) => Note.fromMap(m)).toList();
+    Future<List<TASK>> getAll() async {
+        final maps = await db.query('tasks', orderBy: 'created_at DESC');
+        return maps.map((m) => TASK.fromMap(m)).toList();
     }
 
-    Future<Note?> getByIId(int id) async {
-        final maps = await db.query('notes', where: 'id = ?', whereArgs: [id]);
+    Future<TASK?> getById(int id) async {
+        final maps = await db.query('tasks', where: 'id = ?', whereArgs: [id]);
         if (maps.isEmpty) return null;
-        return Note.fromMap(maps.first);
+        return TASK.fromMap(maps.first);
     }
 
-    Future<int> update(Note note) async {
+    Future<int> update(TASK note) async {
         final updateNote = note.copyWith(
             updatedAt: DateTime.now().microsecondsSinceEpoch);
         return await db.update(
-            'notes', 
+            'tasks', 
             updateNote.toMap(),
             where: 'id = ?',
             whereArgs: [note.id],
             );
         }
 
+        Future<List<TASK>> search(String query) async {
+          final maps = await db.query(
+            'tasks',
+            where: 'title LIKE ?',
+            whereArgs: ['%query%'],
+            orderBy: 'created_at DESC',
+          );
+          return maps.map((m) => TASK.fromMap(m)).toList();
+        }
+        
         Future<int> deleted(int id) async {
-            return db.delete('notes', where: 'id = ?', whereArgs: [id]);
+            return db.delete('tasks', where: 'id = ?', whereArgs: [id]);
         }
 
         Future<void> close() async => await db.close();
+
+      
     }
+    
 
 
     // Для subtasks - аналогично, заменить notes на subtasks и поля.
+
+    
