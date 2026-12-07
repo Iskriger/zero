@@ -20,13 +20,13 @@ Zero: Goal Tracker - создан для создания заданий и вы
 - notes: +
      - id (INTEGER, PRIMARY KEY, автоинкремент)+ 
      - title (TEXT, обязательное)+
-     - description (TEXT)+
-     - status (TEXT: active, completed, postponed)+
+     - subtitle (TEXT)+
+     - status (TEXT: active, completed, postponed)-
      - progress (INTEGER, 0-100)+
-     - deadline (TEXT, дата, опционально)
+     - deadline (TEXT, дата, опционально)-
      - created_at (INTEGER, timestamp)+
-     - updated_at (INTEGER, timestamp)+
-     - is_deleted (BOOLEAN, default false)+
+     - updated_at (INTEGER, timestamp)-
+     - is_deleted (BOOLEAN, default false)-
   
      - subtask: -
          - id (INTEGER, PRIMARY KEY, автоинкремент)
