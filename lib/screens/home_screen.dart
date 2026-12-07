@@ -109,6 +109,7 @@ class _HomeScreenState extends State<HomeScreen> {
         },
       ),
       floatingActionButton: FloatingActionButton(
+        backgroundColor: Color(0xff2563EB),
         onPressed: () {
           // Добавить новую заметку
         },
