@@ -46,13 +46,13 @@ Future<Database> initDB() async {
 class TASK {
     final int? id;
     final String title;
-    final String? subtitle;
+    final String subtitle;
     final int createdAt;
 
     TASK({
         this.id, 
         required this.title,
-        this.subtitle,
+        required this.subtitle,
         required this.createdAt,
     });
 
@@ -66,7 +66,7 @@ class TASK {
     factory TASK.fromMap(Map<String, dynamic> map) => TASK(
         id: map['id'] as int?,
         title: map['title'] as String,
-        subtitle: map['subtitle'] as String?,
+        subtitle: map['subtitle'] as String,
         createdAt: map['created_at'] as int,
     );
 
@@ -76,7 +76,7 @@ class TASK {
         return TASK(
             id: id ?? this.id,
             title: title ?? this.title,
-            subtitle: subtitle ?? subtitle,
+            subtitle: subtitle,
             createdAt: createdAt ?? this.createdAt,
         );
     }

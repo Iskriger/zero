@@ -15,6 +15,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
         title: 'Zero: Goal Tracker',
+          initialRoute: '/',
           routes: {
             '/': (context) => const HomeScreen(),
           },
