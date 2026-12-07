@@ -18,25 +18,25 @@ Zero: Goal Tracker - создан для создания заданий и вы
 Главные цели на ближайщее время:
  - sqlite
 - notes: +
-    •	id (INTEGER, PRIMARY KEY, автоинкремент)+
-    •	title (TEXT, обязательное)+
-    •	description (TEXT)+
-    •	status (TEXT: active, completed, postponed)+
-    •	progress (INTEGER, 0-100)+
-    •	deadline (TEXT, дата, опционально)
-    •	created_at (INTEGER, timestamp)+
-    •	updated_at (INTEGER, timestamp)+
-    •	is_deleted (BOOLEAN, default false)+
+     - id (INTEGER, PRIMARY KEY, автоинкремент)+ 
+     - title (TEXT, обязательное)+
+     - description (TEXT)+
+     - status (TEXT: active, completed, postponed)+
+     - progress (INTEGER, 0-100)+
+     - deadline (TEXT, дата, опционально)
+     - created_at (INTEGER, timestamp)+
+     - updated_at (INTEGER, timestamp)+
+     - is_deleted (BOOLEAN, default false)+
   
      - subtask: -
-    •	id (INTEGER, PRIMARY KEY, автоинкремент)
-    •	goal_id (INTEGER, FOREIGN KEY)
-    •	title (TEXT, обязательное)
-    •	is_completed (BOOLEAN, default false)
-    •	deadline (TEXT, дата, опционально)
-    •	created_at (INTEGER, timestamp)
-    •	updated_at (INTEGER, timestamp)
-    •	is_deleted(BOOLEAN, default false)
+         - id (INTEGER, PRIMARY KEY, автоинкремент)
+         - goal_id (INTEGER, FOREIGN KEY)
+         - title (TEXT, обязательное)
+         - is_completed (BOOLEAN, default false)
+         - deadline (TEXT, дата, опционально)
+         - created_at (INTEGER, timestamp)
+         - updated_at (INTEGER, timestamp)
+         - is_deleted(BOOLEAN, default false)
     
 
 
