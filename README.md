@@ -17,7 +17,7 @@ Zero: Goal Tracker - создан для создания заданий и вы
 
 Главные цели на ближайщее время:
  - sqlite
-<!-- - notes: +
+- notes: +
     •	id (INTEGER, PRIMARY KEY, автоинкремент)+
     •	title (TEXT, обязательное)+
     •	description (TEXT)+
@@ -37,7 +37,7 @@ Zero: Goal Tracker - создан для создания заданий и вы
     •	created_at (INTEGER, timestamp)
     •	updated_at (INTEGER, timestamp)
     •	is_deleted(BOOLEAN, default false)
-     -->
+    
 
 
  - Экраны - 
