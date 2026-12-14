@@ -11,46 +11,18 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  final TextEditingController _searchController = TextEditingController();
-  List<TASK> _notes = [];
-  NoteDao? _dao;
+
 
   @override
   void initState() {
     super.initState();
-    _initDB();
-    _searchController.addListener(_onSearchChanged);
-  }
-
-  Future<void> _initDB() async {
-    final db = await initDB();
-    _dao = NoteDao(db);
-    _loadNotes();
-  }
-
-  Future<void> _loadNotes() async {
-    final notes = await _dao!.getAll();
-    setState(() => _notes = notes);
-  }
-
-  void _onSearchChanged() async {
-    final query = _searchController.text;
-    if (query.isEmpty) {
-      _loadNotes();
-    } else {
-      final results = await _dao!.search(query);
-      setState(() => _notes = results);
-    }
-  }
-
-  @override
-  void dispose() {
-    _searchController.dispose();
-    super.dispose();
+    
   }
 
   @override
   Widget build(BuildContext context) {
+    final TextEditingController titleController = TextEditingController();
+    final TextEditingController subtitleController = TextEditingController();
     return Scaffold(
       //AppBar
       appBar: AppBar(
@@ -80,7 +52,7 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Center(
             child: TextField(
             
-            controller: _searchController,
+            // controller: ,
             decoration: InputDecoration.collapsed(
               hintText: 'Поиск целей...',
               hintStyle: TextStyle(color: Color(0xff9F8A8A), fontSize: 14),
@@ -91,28 +63,9 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
       backgroundColor: Color(0xffF8FAFC),
-      body: ListView.builder(
-        itemCount: _notes.length,
-        itemBuilder: (context, index) {
-          final note = _notes[index];
-          return ListTile(
-            title: Text(note.title),
-            subtitle: Text(note.content ?? ''),
-            trailing: IconButton(
-              icon: Icon(Icons.delete),
-              onPressed: () async {
-                await _dao!.deleted(note.id!);
-                _loadNotes();
-              },
-            ),
-          );
-        },
-      ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          // Добавить новую заметку
-        },
-        shape: const CircleBorder(),
+        
+        onPressed: (){},
         child: const Icon(Icons.add),
       ),
     );
